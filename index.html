@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1650">
+<title>EL6 · PlayCanvas</title>
+<style>
+html,body{margin:0;height:100%;background:#050a24;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:system-ui,sans-serif;color:#fff}
+canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;top:8px;left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+#score{background:rgba(11,22,80,.85);border:1px solid #c9a03e;border-radius:10px;padding:6px 18px;font-weight:700;font-size:20px;letter-spacing:1px}
+#msg{position:fixed;top:30%;left:0;right:0;text-align:center;font-size:56px;font-weight:800;color:#c9a03e;text-shadow:0 0 18px #2b6bff;opacity:0;transition:opacity .3s;pointer-events:none}
+#stick{position:fixed;left:24px;bottom:24px;width:130px;height:130px;border-radius:50%;background:rgba(43,107,255,.18);border:2px solid #2b6bff}
+#knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:#2b6bff;opacity:.85}
+.btn{position:fixed;bottom:34px;width:84px;height:84px;border-radius:50%;border:2px solid #c9a03e;background:rgba(201,160,62,.2);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+#shoot{right:24px}#pass{right:124px;bottom:24px;width:64px;height:64px}
+#help{position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:11px;opacity:.5;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><div id="score">EL6 0 : 0 RIVAL</div></div>
+<div id="msg">GOAL!</div>
+<div id="stick"><div id="knob"></div></div>
+<div class="btn" id="shoot">SHOOT</div><div class="btn" id="pass">PASS</div>
+<div id="help">PlayCanvas · WASD/arrows + Space</div>
+<div id="err" style="position:fixed;top:50px;left:8px;right:8px;font:11px monospace;color:#ff8;pointer-events:none"></div>
+<script>addEventListener("error",function(e){document.getElementById("err").textContent+=e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+"\n"});addEventListener("unhandledrejection",function(e){document.getElementById("err").textContent+="REJ "+(e.reason&&e.reason.stack||e.reason)+"\n"})</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
